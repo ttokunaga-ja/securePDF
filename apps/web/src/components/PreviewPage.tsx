@@ -3,6 +3,7 @@ import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist'
 import { type RefObject, useEffect, useMemo, useRef, useState } from 'react'
 
 import { resolveCanvasOutputScale } from '../lib/canvasScale'
+import { resolvePageDisplayRotation } from '../lib/pdfRotation'
 
 interface Props {
   pdf: PDFDocumentProxy
@@ -56,7 +57,8 @@ export function PreviewPage({
     void (async () => {
       const page = await pdf.getPage(pageIndex + 1)
       if (cancelled) return
-      const viewport = page.getViewport({ scale: 1, rotation })
+      const displayRotation = resolvePageDisplayRotation(page.rotate, rotation)
+      const viewport = page.getViewport({ scale: 1, rotation: displayRotation })
       setPageSize({ width: viewport.width, height: viewport.height })
     })()
     return () => {
@@ -100,11 +102,12 @@ export function PreviewPage({
     void (async () => {
       const page = await pdf.getPage(pageIndex + 1)
       if (cancelled) return
-      const base = page.getViewport({ scale: 1, rotation })
+      const displayRotation = resolvePageDisplayRotation(page.rotate, rotation)
+      const base = page.getViewport({ scale: 1, rotation: displayRotation })
       const available = Math.max(compact ? 160 : 320, frameWidth - (compact ? 0 : 96))
       const fitScale = available / base.width
       const scale = Math.max(0.2, Math.min(5, fitScale * zoom))
-      const viewport = page.getViewport({ scale, rotation })
+      const viewport = page.getViewport({ scale, rotation: displayRotation })
       const outputScale = resolveCanvasOutputScale(viewport.width, viewport.height)
       const transform = outputScale === 1 ? undefined : [outputScale, 0, 0, outputScale, 0, 0]
 

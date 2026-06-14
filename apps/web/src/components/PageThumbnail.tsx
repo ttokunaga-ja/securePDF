@@ -3,6 +3,7 @@ import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist'
 import { useEffect, useRef } from 'react'
 
 import { resolveCanvasOutputScale } from '../lib/canvasScale'
+import { resolvePageDisplayRotation } from '../lib/pdfRotation'
 
 interface PageThumbnailProps {
   pdf: PDFDocumentProxy
@@ -34,11 +35,12 @@ export function PageThumbnail({
     void (async () => {
       const page = await pdf.getPage(pageIndex + 1)
       if (cancelled) return
-      const base = page.getViewport({ scale: 1, rotation })
+      const displayRotation = resolvePageDisplayRotation(page.rotate, rotation)
+      const base = page.getViewport({ scale: 1, rotation: displayRotation })
       const availableWidth = Math.max(1, cardWidth - 16)
       const availableHeight = Math.max(1, cardHeight - 16)
       const scale = Math.min(availableWidth / base.width, availableHeight / base.height)
-      const viewport = page.getViewport({ scale, rotation })
+      const viewport = page.getViewport({ scale, rotation: displayRotation })
       const cssWidth = Math.ceil(viewport.width)
       const cssHeight = Math.ceil(viewport.height)
       const outputScale = resolveCanvasOutputScale(cssWidth, cssHeight)
