@@ -2,6 +2,8 @@ import { Box } from '@mui/material'
 import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist'
 import { useEffect, useRef } from 'react'
 
+import { resolveCanvasOutputScale } from '../lib/canvasScale'
+
 interface PageThumbnailProps {
   pdf: PDFDocumentProxy
   pageIndex: number
@@ -37,9 +39,16 @@ export function PageThumbnail({
       const availableHeight = Math.max(1, cardHeight - 16)
       const scale = Math.min(availableWidth / base.width, availableHeight / base.height)
       const viewport = page.getViewport({ scale, rotation })
-      canvas.width = Math.ceil(viewport.width)
-      canvas.height = Math.ceil(viewport.height)
-      task = page.render({ canvas, viewport })
+      const cssWidth = Math.ceil(viewport.width)
+      const cssHeight = Math.ceil(viewport.height)
+      const outputScale = resolveCanvasOutputScale(cssWidth, cssHeight)
+      const transform = outputScale === 1 ? undefined : [outputScale, 0, 0, outputScale, 0, 0]
+
+      canvas.width = Math.ceil(cssWidth * outputScale)
+      canvas.height = Math.ceil(cssHeight * outputScale)
+      canvas.style.width = `${cssWidth}px`
+      canvas.style.height = `${cssHeight}px`
+      task = page.render({ canvas, viewport, transform })
       try {
         await task.promise
       } catch {
