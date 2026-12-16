@@ -48,7 +48,7 @@ export function InitialDropZone({ enabled, onDropFiles, children }: InitialDropZ
       onDragOver={onDragOver}
       onDragLeave={onDragLeave}
       onDrop={onDrop}
-      sx={{ minHeight: '100vh', position: 'relative', bgcolor: chrome.canvas }}
+      sx={{ minHeight: '100dvh', position: 'relative', bgcolor: chrome.canvas }}
     >
       {children}
       {enabled && active && (

@@ -1,4 +1,4 @@
-import { Box } from '@mui/material'
+import { Alert, Box, useMediaQuery } from '@mui/material'
 import { OFFICE_EXTENSIONS, OFFICE_INPUT_FORMATS } from '@securepdf/schema'
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 
@@ -70,6 +70,10 @@ function EditorApp() {
   const { files, pages } = useDocState()
   const actions = useDocActions()
   const pane = useResizablePane()
+  const narrow = useMediaQuery('(max-width: 899.95px)')
+  const [showList, setShowList] = useState(false)
+  const listOpen = narrow && showList && pages.length > 0
+  const toolbarRows = narrow && pages.length > 0 ? 2 : 1
   const zoom = usePreviewZoom()
   const task = useAsyncTask()
   const { setError: setTaskError } = task
@@ -164,6 +168,9 @@ function EditorApp() {
         {t('app.heading')}
       </Box>
       <MainToolbar
+        narrow={narrow}
+        listOpen={listOpen}
+        onToggleList={() => setShowList(!listOpen)}
         leftPaneWidth={pane.width}
         busy={task.busy}
         outputFilename={outputFilename}
@@ -204,28 +211,41 @@ function EditorApp() {
       <Box
         data-print-workspace
         sx={{
-          height: `calc(100vh - ${MAIN_TOOLBAR_HEIGHT}px)`,
+          height: `calc(100dvh - ${toolbarRows * MAIN_TOOLBAR_HEIGHT}px)`,
+          flexDirection: narrow ? 'column' : 'row',
+          '@media screen': {
+            '& [data-print-preview-root]': { display: listOpen ? 'none' : 'flex' },
+          },
           minHeight: 0,
           display: 'flex',
           overflow: 'hidden',
         }}
       >
-        <ThumbnailRail
-          width={pane.width}
-          busy={task.busy}
-          error={task.error}
-          onDismissError={() => task.setError(null)}
-          onImportFiles={importFilesWithAuthGate}
-          onPickAt={openPickerAt}
-        />
-        <ResizableDivider
-          variant="light"
-          value={pane.width}
-          min={pane.min}
-          max={pane.max}
-          onResize={pane.resizeBy}
-          onResizeStart={pane.onResizeStart}
-        />
+        {narrow && !listOpen && task.error && (
+          <Alert severity="error" onClose={() => task.setError(null)}>
+            {task.error}
+          </Alert>
+        )}
+        {(!narrow || listOpen) && (
+          <ThumbnailRail
+            width={narrow ? window.innerWidth : pane.width}
+            busy={task.busy}
+            error={task.error}
+            onDismissError={() => task.setError(null)}
+            onImportFiles={importFilesWithAuthGate}
+            onPickAt={openPickerAt}
+          />
+        )}
+        {!narrow && (
+          <ResizableDivider
+            variant="light"
+            value={pane.width}
+            min={pane.min}
+            max={pane.max}
+            onResize={pane.resizeBy}
+            onResizeStart={pane.onResizeStart}
+          />
+        )}
         <PreviewArea
           twoPageView={twoPageView}
           zoom={zoom.zoom}

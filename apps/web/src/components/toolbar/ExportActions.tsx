@@ -8,6 +8,7 @@ import { t } from '../../app/i18n'
 import { ToolbarIconButton } from './ToolbarIconButton'
 
 interface ExportActionsProps {
+  menuOnly?: boolean
   disabled: boolean
   onPrint: () => void
   onExport: () => void
@@ -15,21 +16,31 @@ interface ExportActionsProps {
 }
 
 /** Print, download and overflow-menu buttons at the toolbar's right edge. */
-export function ExportActions({ disabled, onPrint, onExport, onOpenMenu }: ExportActionsProps) {
+export function ExportActions({
+  menuOnly,
+  disabled,
+  onPrint,
+  onExport,
+  onOpenMenu,
+}: ExportActionsProps) {
   return (
     <Stack
       direction="row"
       alignItems="center"
       justifyContent="flex-end"
       spacing={{ xs: 0, sm: 0.25 }}
-      sx={{ justifySelf: 'end', minWidth: 0 }}
+      sx={{ justifySelf: 'end', flexShrink: 0 }}
     >
-      <ToolbarIconButton title={t('toolbar.print')} disabled={disabled} onClick={onPrint}>
-        <PrintIcon />
-      </ToolbarIconButton>
-      <ToolbarIconButton title={t('toolbar.download')} disabled={disabled} onClick={onExport}>
-        <DownloadIcon />
-      </ToolbarIconButton>
+      {!menuOnly && (
+        <>
+          <ToolbarIconButton title={t('toolbar.print')} disabled={disabled} onClick={onPrint}>
+            <PrintIcon />
+          </ToolbarIconButton>
+          <ToolbarIconButton title={t('toolbar.download')} disabled={disabled} onClick={onExport}>
+            <DownloadIcon />
+          </ToolbarIconButton>
+        </>
+      )}
       <ToolbarIconButton title={t('toolbar.more')} disabled={false} onClick={onOpenMenu}>
         <MoreVertIcon />
       </ToolbarIconButton>

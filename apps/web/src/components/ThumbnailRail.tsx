@@ -364,7 +364,9 @@ export function ThumbnailRail({
     <Box
       component="aside"
       sx={{
-        width,
+        width: { xs: '100%', md: width },
+        minHeight: 0,
+        height: '100%',
         minWidth: LEFT_PANE_MIN,
         maxWidth: LEFT_PANE_MAX,
         display: 'flex',

@@ -119,6 +119,8 @@ Public in-app documentation pages are Markdown-managed under
 
 TBD.
 
+Below 900 CSS pixels, the file picker uses the full workspace. After import, use the toolbar to switch between page thumbnails and the preview. Printing always uses the preview.
+
 ## AdSense
 
-The manual display unit follows the service overview. Leave the GitHub repository variable `VITE_ADSENSE_SLOT` unset to omit the slot and script. After site approval and consent configuration, set the issued ten-digit unit ID and redeploy.
+The initial screen supports separate horizontal units above (`VITE_ADSENSE_SLOT_TOP`) and below (`VITE_ADSENSE_SLOT`) the file picker. Both are omitted while loading, editing or printing. Leave both repository variables unset to omit ads and the script. After site approval and consent configuration, set the issued ten-digit IDs and redeploy.

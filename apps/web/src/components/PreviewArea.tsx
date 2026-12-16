@@ -2,6 +2,7 @@ import UploadFileIcon from '@mui/icons-material/UploadFile'
 import { Box, Button, CircularProgress, Stack, Typography } from '@mui/material'
 import { useCallback, useEffect, useMemo, useRef } from 'react'
 
+import { AdSlot } from '../AdSlot'
 import { t } from '../app/i18n'
 import { chrome } from '../app/theme'
 import { useDocActions, useDocState } from '../features/document/DocumentContext'
@@ -242,6 +243,7 @@ export function PreviewArea({ twoPageView, zoom, busy, onOpenFiles }: PreviewAre
       sx={{
         flex: 1,
         minWidth: 0,
+        minHeight: 0,
         display: 'flex',
         flexDirection: 'column',
         bgcolor: chrome.canvas,
@@ -280,10 +282,12 @@ export function PreviewArea({ twoPageView, zoom, busy, onOpenFiles }: PreviewAre
             sx={{
               minHeight: '100%',
               px: { xs: 2, sm: 4 },
-              py: { xs: 5, md: 7 },
+              py: { xs: 1, md: 5 },
+              '@media (max-height: 480px)': { '& > svg': { display: 'none' }, gap: 0 },
               textAlign: 'center',
             }}
           >
+            <AdSlot top />
             <UploadFileIcon sx={{ fontSize: 64, color: 'rgba(255,255,255,0.65)' }} />
             <Typography component="h2" variant="h6" sx={{ color: '#ffffff', fontWeight: 600 }}>
               {t('empty.title')}
@@ -292,12 +296,14 @@ export function PreviewArea({ twoPageView, zoom, busy, onOpenFiles }: PreviewAre
               {t('empty.body')}
             </Typography>
             <Button
+              sx={{ minHeight: 44 }}
               variant="contained"
               startIcon={<UploadFileIcon />}
               onClick={() => onOpenFiles()}
             >
               {t('empty.open')}
             </Button>
+            <AdSlot />
           </Stack>
         )}
       </Box>

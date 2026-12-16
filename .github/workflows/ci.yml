@@ -33,6 +33,7 @@ jobs:
       - run: pnpm coverage
       - run: pnpm build
         env:
+          VITE_ADSENSE_SLOT_TOP: ${{ vars.VITE_ADSENSE_SLOT_TOP }}
           VITE_ADSENSE_SLOT: ${{ vars.VITE_ADSENSE_SLOT }}
           VITE_AUTHAPI_URL: ${{ vars.VITE_AUTHAPI_URL }}
           VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}

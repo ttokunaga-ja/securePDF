@@ -83,7 +83,7 @@ export function PreviewPage({
 
   const renderedSize = useMemo(() => {
     const source = pageSize ?? { width: 1, height: DEFAULT_RATIO }
-    const available = Math.max(compact ? 160 : 320, frameWidth - (compact ? 0 : 96))
+    const available = Math.max(1, frameWidth - (compact || frameWidth < 420 ? 0 : 96))
     const fitScale = available / source.width
     const scale = Math.max(0.2, Math.min(5, fitScale * zoom))
     return {
@@ -104,7 +104,7 @@ export function PreviewPage({
       if (cancelled) return
       const displayRotation = resolvePageDisplayRotation(page.rotate, rotation)
       const base = page.getViewport({ scale: 1, rotation: displayRotation })
-      const available = Math.max(compact ? 160 : 320, frameWidth - (compact ? 0 : 96))
+      const available = Math.max(1, frameWidth - (compact || frameWidth < 420 ? 0 : 96))
       const fitScale = available / base.width
       const scale = Math.max(0.2, Math.min(5, fitScale * zoom))
       const viewport = page.getViewport({ scale, rotation: displayRotation })
@@ -138,7 +138,7 @@ export function PreviewPage({
         display: 'flex',
         alignItems: 'flex-start',
         justifyContent: 'center',
-        p: compact ? 0 : 4,
+        p: compact ? 0 : { xs: 1, md: 4 },
       }}
     >
       <Box

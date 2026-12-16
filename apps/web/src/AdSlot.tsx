@@ -1,10 +1,12 @@
 import Box from '@mui/material/Box'
 import { useEffect, useRef } from 'react'
 
-const slot = import.meta.env.VITE_ADSENSE_SLOT?.trim()
 const client = 'ca-pub-7697644211260095'
 
-export function AdSlot() {
+export function AdSlot({ top = false }: { top?: boolean }) {
+  const slot = (
+    top ? import.meta.env.VITE_ADSENSE_SLOT_TOP : import.meta.env.VITE_ADSENSE_SLOT
+  )?.trim()
   const unit = useRef<HTMLModElement>(null)
   useEffect(() => {
     if (!unit.current || unit.current.dataset.requested) return
@@ -33,14 +35,19 @@ export function AdSlot() {
       aria-label="広告"
       sx={{
         display: 'block',
-        mt: 6,
+        flexShrink: 0,
+        height: 100,
+        '@media (min-width: 900px) and (min-height: 850px)': { height: 120 },
+        '@media (max-height: 640px)': { height: 50 },
+        textAlign: 'center',
+        '&&': { my: 3, mx: 'auto' },
+        '& iframe': { display: 'block', mx: 'auto' },
+        '@media print': { display: 'none !important' },
         width: '100%',
         '&[data-ad-status="unfilled"]': { display: 'none !important' },
       }}
       data-ad-client={client}
       data-ad-slot={slot}
-      data-ad-format="horizontal"
-      data-full-width-responsive="true"
     />
   )
 }

@@ -9,11 +9,12 @@ interface FilenameFieldProps {
   onCommit: () => void
 }
 
-/** The output filename input in the toolbar (hidden below md). */
+/** The output filename input in the toolbar. */
 export function FilenameField({ value, onChange, onCommit }: FilenameFieldProps) {
   return (
-    <Box sx={{ minWidth: 0, display: { xs: 'none', md: 'block' } }}>
+    <Box sx={{ minWidth: 0 }}>
       <TextField
+        fullWidth
         size="small"
         value={value}
         slotProps={{ htmlInput: { 'aria-label': t('toolbar.filenameLabel') } }}
@@ -21,7 +22,7 @@ export function FilenameField({ value, onChange, onCommit }: FilenameFieldProps)
         onBlur={onCommit}
         sx={{
           flex: '1 1 auto',
-          minWidth: 82,
+          minWidth: 0,
           maxWidth: { xs: 132, sm: 220, lg: 280 },
           '& .MuiOutlinedInput-root': {
             height: 30,

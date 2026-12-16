@@ -8,6 +8,10 @@ import { DocumentProvider, useDocActions } from '../features/document/DocumentCo
 import type { LoadedFile } from '../lib/importFile'
 import { PreviewArea } from './PreviewArea'
 
+vi.mock('../AdSlot', () => ({
+  AdSlot: ({ top }: { top?: boolean }) => <div data-testid={top ? 'ad-top' : 'ad-bottom'} />,
+}))
+
 vi.mock('./PreviewPage', () => ({
   PreviewPage: ({ pageIndex }: { pageIndex: number }) => (
     <div data-testid={`preview-page-${pageIndex + 1}`} />
@@ -46,10 +50,32 @@ function renderPreview(insertIndex: number, onOpenFiles = vi.fn()) {
 describe('PreviewArea', () => {
   afterEach(() => cleanup())
 
+  it.each([false, true])('shows both ads only on the idle start screen (busy=%s)', (busy) => {
+    render(
+      <ThemeProvider theme={theme}>
+        <DocumentProvider>
+          <PreviewArea twoPageView={false} zoom={1} busy={busy} onOpenFiles={vi.fn()} />
+        </DocumentProvider>
+      </ThemeProvider>,
+    )
+    if (busy) {
+      expect(screen.queryAllByTestId(/^ad-/)).toHaveLength(0)
+    } else {
+      const button = screen.getByRole('button', { name: 'ファイルを開く' })
+      expect(screen.getByTestId('ad-top').compareDocumentPosition(button)).toBe(
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      )
+      expect(screen.getByTestId('ad-bottom').compareDocumentPosition(button)).toBe(
+        Node.DOCUMENT_POSITION_PRECEDING,
+      )
+    }
+  })
+
   it('shows the insert-position page in the continuous preview', async () => {
     renderPreview(1)
 
     expect(await screen.findByTestId('preview-page-1')).toBeInTheDocument()
+    expect(screen.queryAllByTestId(/^ad-/)).toHaveLength(0)
     expect(screen.getByRole('button', { name: '2番目の位置に挿入' })).toBeInTheDocument()
     expect(screen.getByText('ここに追加')).toBeInTheDocument()
     expect(screen.getByText('2番目の位置')).toBeInTheDocument()
