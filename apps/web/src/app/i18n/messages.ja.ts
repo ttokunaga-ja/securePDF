@@ -40,14 +40,9 @@ export const ja = {
   'preview.insertHere': 'ここに追加',
   'preview.insertPosition': '{position}番目の位置',
 
-  'empty.title': 'PDF を開いて編集',
-  'empty.body':
-    'PDF・画像ファイルをここにドロップ、またはクリックして開きます。すべてブラウザ内で処理され、アップロードされません。',
+  'empty.title': 'PDF・画像をドロップ',
+  'empty.body': 'PDF・画像はブラウザ内で処理されます。',
   'empty.open': 'ファイルを開く',
-
-  'ad.regionLabel': '広告',
-  'ad.label': '広告',
-  'ad.placeholder': 'AdSense 広告枠',
 
   'status.pagesAdded': '{count}ページを追加しました。合計{total}ページ。',
   'status.pagesRemoved': '{count}ページを削除しました。残り{total}ページ。',
@@ -82,12 +77,10 @@ export const ja = {
   'apiKey.dialogTitle': '認証',
   'apiKey.fieldLabel': 'APIキー',
   'apiKey.placeholder': '発行済み API キー',
-  'apiKey.notSet': 'APIキーが未入力です。',
   'apiKey.invalid':
     'APIキーの形式が正しくありません。tkp_ から始まる 68 文字のキーを入力してください。',
   'apiKey.issue': 'Googleで認証',
   'apiKey.issueUnavailable': 'この環境ではAPIキー取得を開始できません。',
-  'apiKey.portfolio': 'ポートフォリオのContactページを開いて',
-  'apiKey.portfolioSuffix': '、APIキーを取得',
+  'apiKey.portfolio': 'APIキーを取得',
   'apiKey.close': '認証ダイアログを閉じる',
 } as const

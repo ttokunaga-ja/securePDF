@@ -13,6 +13,7 @@ import { createPortal } from 'react-dom'
 import apiMarkdown from '../../content/ja/api.md?raw'
 import overviewMarkdown from '../../content/ja/overview.md?raw'
 import securityMarkdown from '../../content/ja/security.md?raw'
+import { AdSlot } from '../AdSlot'
 import { chrome } from '../app/theme'
 import { type InfoPageKind, infoPathForPage } from '../lib/infoRoutes'
 
@@ -229,6 +230,7 @@ export function InfoPage({ page }: { page: InfoPageKind }) {
               />
             ))}
           </Paper>
+          {page === 'overview' && <AdSlot />}
         </Container>
       </Box>
     </Box>

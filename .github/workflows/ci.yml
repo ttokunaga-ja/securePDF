@@ -33,6 +33,7 @@ jobs:
       - run: pnpm coverage
       - run: pnpm build
         env:
+          VITE_ADSENSE_SLOT: ${{ vars.VITE_ADSENSE_SLOT }}
           VITE_AUTHAPI_URL: ${{ vars.VITE_AUTHAPI_URL }}
           VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
           VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
@@ -93,10 +94,10 @@ jobs:
         run: |
           for _ in {1..12}; do
             if [ "$(curl -fsS --max-time 10 "$SITE/revision.txt?$GITHUB_SHA")" = "$GITHUB_SHA" ]; then
-              curl -fsS --max-time 15 "$SITE/" -o page.html
+              curl -fsS --retry 4 --retry-delay 3 --max-time 15 "$SITE/" -o page.html
               grep -qi '<html' page.html
-              curl -fsS --max-time 15 "$SITE/openapi.json" | jq -e '.openapi and .paths'
-              curl -fsS --max-time 15 "$SITE/api/v1/capabilities" | jq -e '.version and .local and .remote'
+              curl -fsS --retry 4 --retry-delay 3 --max-time 15 "$SITE/openapi.json" | jq -e '.openapi and .paths'
+              curl -fsS --retry 4 --retry-delay 3 --max-time 15 "$SITE/api/v1/capabilities" | jq -e '.version and .local and .remote'
               exit 0
             fi
             sleep 5

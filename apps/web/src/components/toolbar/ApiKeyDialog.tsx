@@ -55,7 +55,8 @@ export function ApiKeyDialog({ open, onClose, onApiKeyReady, notice }: ApiKeyDia
   const normalized = useMemo(() => normalizeApiKey(input), [input])
   const hasInput = normalized.length > 0
   const inputValid = isValidApiKey(normalized)
-  const helperText = !hasInput ? t('apiKey.notSet') : !inputValid ? t('apiKey.invalid') : undefined
+  const invalid = hasInput && !inputValid
+  const helperText = invalid ? t('apiKey.invalid') : undefined
   const helperId = helperText ? 'securepdf-api-key-helper' : undefined
   const apiKeyLabel = inputValid ? (
     <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.6 }}>
@@ -159,7 +160,7 @@ export function ApiKeyDialog({ open, onClose, onApiKeyReady, notice }: ApiKeyDia
             placeholder={t('apiKey.placeholder')}
             fullWidth
             disabled={busy}
-            error={!hasInput || !inputValid}
+            error={invalid}
             helperText={helperText}
             onChange={(event) => handleInputChange(event.target.value)}
             slotProps={{
@@ -168,7 +169,7 @@ export function ApiKeyDialog({ open, onClose, onApiKeyReady, notice }: ApiKeyDia
                 autoCapitalize: 'none',
                 spellCheck: false,
                 'aria-describedby': helperId,
-                'aria-invalid': !hasInput || !inputValid ? 'true' : undefined,
+                'aria-invalid': invalid ? 'true' : undefined,
                 'data-1p-ignore': 'true',
                 'data-lpignore': 'true',
               },
@@ -195,7 +196,6 @@ export function ApiKeyDialog({ open, onClose, onApiKeyReady, notice }: ApiKeyDia
             <Link href={API_KEY_REQUEST_URL} target="_blank" rel="noreferrer" fontWeight={700}>
               {t('apiKey.portfolio')}
             </Link>
-            {t('apiKey.portfolioSuffix')}
           </Typography>
         </Stack>
       </DialogContent>

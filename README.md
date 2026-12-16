@@ -118,3 +118,7 @@ Public in-app documentation pages are Markdown-managed under
 ## License
 
 TBD.
+
+## AdSense
+
+The manual display unit follows the service overview. Leave the GitHub repository variable `VITE_ADSENSE_SLOT` unset to omit the slot and script. After site approval and consent configuration, set the issued ten-digit unit ID and redeploy.
