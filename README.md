@@ -93,7 +93,7 @@ gh run list --workflow ci.yml --event workflow_dispatch --limit 1
 gh run watch RUN_ID --exit-status
 ```
 
-Pushes to master and manual runs on master deploy after checks pass. Manual
+Pushes to master and manual runs on master deploy the exact Worker artifact validated by the check job. Production smoke tests verify the revision, SPA, OpenAPI and capabilities. Manual
 runs deploy the remote revision, including the production Vite variables.
 GitHub supplies CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID. Local Cloudflare
 login is optional. For local Worker development use apps/web/.dev.vars.
