@@ -2,6 +2,7 @@
 **/node_modules/
 apps/web/public/pdfjs/
 .wrangler/
+**/.cloudflare/
 coverage/
 pnpm-lock.yaml
 **/*.md

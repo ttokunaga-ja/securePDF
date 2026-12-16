@@ -9,7 +9,7 @@ processing on Cloud Run (separate repo).
 
 ```
             ┌──────────────── Cloudflare Worker (secure-pdf, free) ────────────────┐
- browser ──▶│  /*            ─ static asset ─▶ apps/web/dist (SPA)                  │
+ browser ──▶│  /*            ─ static asset ─▶ Vite assets (SPA)                  │
             │  /api/v1/capabilities | /openapi.json | /validate-plan               │
             │                ─ run_worker_first ─▶ apps/worker (light, no parsing)  │
             │  /api/v1/organize | /convert/to-pdf                                   │
@@ -21,7 +21,7 @@ processing on Cloud Run (separate repo).
                                                   @securepdf/core + native tools
 ```
 
-- `wrangler.jsonc` (`run_worker_first: ["/api/*"]`, `not_found_handling:
+- `apps/web/cloudflare.config.ts` (`runWorkerFirst` for API, OpenAPI and auth paths, `notFoundHandling:
   "single-page-application"`) decides asset-vs-worker. GUI and API are same-origin
   ⇒ no CORS, including for the proxy path.
 - The Worker is **stateless and parse-free**: it serves JSON, validates plans
@@ -61,9 +61,9 @@ or parses the file.
 
 ## Build & deploy
 
-- `pnpm -C apps/web build` → `apps/web/dist` (Vite).
-- `wrangler deploy` bundles `apps/worker/src/index.ts` (tiny — no decoder WASM) and
-  uploads `apps/web/dist` as assets. `CLOUD_RUN_URL` + the Cloud Run credential are
+- `pnpm -C apps/web build` → `apps/web/.cloudflare/output` (Worker and assets).
+- The Cloudflare Vite plugin bundles `apps/worker/src/index.ts` (tiny — no decoder WASM) and
+  packages static assets. GitHub Actions uploads both with `cf deploy --prebuilt`. `CLOUD_RUN_URL` + the Cloud Run credential are
   Worker vars/secrets.
 - `apps/cli` builds to a publishable npm package.
 - `packages/{schema,core,codecs}` gain a build (JS + d.ts) when published for

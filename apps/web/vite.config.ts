@@ -1,10 +1,10 @@
+import { cloudflare } from '@cloudflare/vite-plugin'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), cloudflare()],
   build: {
-    outDir: 'dist',
     // Split the large, rarely-changing vendors into their own long-cacheable
     // chunks. The PDF engine (@securepdf/core + @cantoo/pdf-lib) is already a
     // separate chunk via the dynamic import in lib/core.ts.

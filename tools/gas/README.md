@@ -15,4 +15,4 @@ Quick version:
    service.
 3. Deploy as **Web app** (Execute as: Me, Access: Anyone) → copy the `/exec` URL.
    "Me" must be the dedicated conversion account.
-4. `wrangler secret put GAS_CONVERT_URL` (the URL) and `GAS_TOKEN` (the secret).
+4. Set Worker secrets `GAS_CONVERT_URL` (the URL) and `GAS_TOKEN` (the secret).

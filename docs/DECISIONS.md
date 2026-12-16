@@ -141,7 +141,7 @@ conversion and heavy repair/compression that JS/WASM can't do well.
 
 Consequence: `packages/{schema,core,codecs}` must become **publishable** (built to
 JS + d.ts, `private: false`) when the Cloud Run repo is set up. Until then they
-stay raw-TS internal packages (bundled by Vite/Wrangler in-repo). The contract is
+stay raw-TS internal packages (bundled by Vite in-repo). The contract is
 pinned in [`CLOUD_RUN_BOUNDARY.md`](./CLOUD_RUN_BOUNDARY.md).
 
 ---

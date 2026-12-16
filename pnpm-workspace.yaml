@@ -2,6 +2,7 @@ packages:
   - packages/*
   - apps/*
 overrides:
+  '@grpc/grpc-js@<1.13.6': ^1.13.6
   esbuild: ^0.28.1
 allowBuilds:
   # Office→PDF auth uses only firebase/app + firebase/auth (precompiled). These
@@ -11,3 +12,6 @@ allowBuilds:
   protobufjs: false
   sharp: false
   workerd: true
+minimumReleaseAge: 10080
+blockExoticSubdeps: true
+trustPolicy: no-downgrade

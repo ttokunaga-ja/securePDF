@@ -44,13 +44,9 @@ executing account's Drive, even though the script deletes it immediately.
 
 ### Wire it into Cloudflare
 
-```bash
-# the deployment /exec URL and the SHARED_SECRET from above
-wrangler secret put GAS_CONVERT_URL   # paste the /exec URL
-wrangler secret put GAS_TOKEN         # paste the SHARED_SECRET
-```
+Configure the deployment /exec URL as GAS_CONVERT_URL and SHARED_SECRET as GAS_TOKEN on the secure-pdf Worker.
 
-(`GAS_CONVERT_URL` and `GAS_TOKEN` are Worker **secrets** — `wrangler.jsonc`
+(`GAS_CONVERT_URL` and `GAS_TOKEN` are Worker **secrets** — `apps/web/cloudflare.config.ts`
 declares no matching `var` on purpose, since a same-named var would conflict with
 the secret. When unset, `/api/v1/convert/office` returns
 `503 BACKEND_NOT_CONFIGURED` and `capabilities` reports `office-to-pdf` absent.)

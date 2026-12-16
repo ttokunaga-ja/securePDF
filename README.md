@@ -42,9 +42,9 @@ docs/         Plan, audit, decisions, architecture, api, security
 ## Develop
 
 ```bash
-pnpm install          # Node >= 20, pnpm 11
+pnpm install          # Node 22.23+ (22.x), pnpm 11
 pnpm dev:web          # run the SPA locally
-pnpm dev:worker       # run the Worker (serves /api/* + built assets)
+pnpm dev:worker       # run the Worker and SPA together
 pnpm check            # lint + typecheck + test + build
 ```
 
@@ -55,8 +55,8 @@ pnpm check            # lint + typecheck + test + build
 | `pnpm test` | Vitest (Node + happy-dom projects) |
 | `pnpm coverage` | Vitest with v8 coverage report |
 | `pnpm gen:fixtures` | Regenerate the synthetic `fixtures/` |
-| `pnpm build` | Build the web SPA into `apps/web/dist` |
-| `pnpm deploy` | Build, then `wrangler deploy` |
+| `pnpm build` | Build the Worker and SPA into `apps/web/.cloudflare/output` |
+| `pnpm run deploy` | Dispatch the production workflow on GitHub |
 
 ## Use the CLI
 
@@ -86,18 +86,18 @@ node apps/cli/dist/cli.js convert deck.pptx --to pdf \
 ## Deploy (Cloudflare, free tier)
 
 ```bash
-pnpm build                                   # → apps/web/dist
-wrangler deploy --dry-run                    # validate bundle + assets (no account)
-wrangler deploy                              # needs `wrangler login`
+pnpm build
+pnpm -C apps/web exec cf deploy --prebuilt --dry-run
+gh workflow run ci.yml --ref master
+gh run list --workflow ci.yml --event workflow_dispatch --limit 1
+gh run watch RUN_ID --exit-status
 ```
 
-To enable heavy operations later, set the Cloud Run backend (heavy endpoints
-return `503 BACKEND_NOT_CONFIGURED` until then):
-
-```bash
-wrangler secret put CLOUD_RUN_URL            # base URL of the securepdf-run service
-wrangler secret put CLOUD_RUN_TOKEN          # optional bearer token (keeps it private)
-```
+Pushes to master and manual runs on master deploy after checks pass. Manual
+runs deploy the remote revision, including the production Vite variables.
+GitHub supplies CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID. Local Cloudflare
+login is optional. For local Worker development use apps/web/.dev.vars.
+Cloud Run requires CLOUD_RUN_URL and optionally CLOUD_RUN_TOKEN as Worker secrets.
 
 ## Documentation
 
