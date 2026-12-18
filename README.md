@@ -123,4 +123,4 @@ Below 900 CSS pixels, the file picker uses the full workspace. After import, use
 
 ## AdSense
 
-The initial screen supports separate horizontal units above (`VITE_ADSENSE_SLOT_TOP`) and below (`VITE_ADSENSE_SLOT`) the file picker. Both are omitted while loading, editing or printing. Leave both repository variables unset to omit ads and the script. After site approval and consent configuration, set the issued ten-digit IDs and redeploy.
+The editor's initial screen reserves two optional placement IDs through the repository variables `VITE_ADSENSE_SLOT_TOP` and `VITE_ADSENSE_SLOT`. They are stored in inert templates with no layout or network activity. This keeps third-party ad and consent scripts outside the editor document and its API key storage. Live advertising requires a separate implementation that isolates the ad and consent code from the editor.

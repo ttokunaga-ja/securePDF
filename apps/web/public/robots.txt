@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://securepdf.takumi-tokunaga.com/sitemap.xml
