@@ -150,6 +150,14 @@ describe('worker', () => {
     expect(at(calls, 0).headers.get('host')).toBe('authapi-tt-20260607.firebaseapp.com')
     expect(res.headers.get('content-security-policy')).toBeNull()
     expect(res.headers.get('set-cookie')).toBe('ignore=1')
+    expect(res.headers.get('x-robots-tag')).toBeNull()
+    const iframe = await call(
+      new Request('https://x/__/auth/iframe?appName=test'),
+      makeEnv({ FIREBASE_AUTH_ORIGIN: 'https://authapi-tt-20260607.firebaseapp.com/' }),
+    )
+    expect(iframe.headers.get('x-robots-tag')).toBe('noindex')
+    expect(await iframe.text()).toBe('helper')
+    expect(iframe.headers.get('set-cookie')).toBe('ignore=1')
   })
 
   it('returns 503 when Firebase Auth helper origin is missing', async () => {

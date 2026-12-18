@@ -21,9 +21,8 @@ processing on Cloud Run (separate repo).
                                                   @securepdf/core + native tools
 ```
 
-- `apps/web/cloudflare.config.ts` (`runWorkerFirst` for API, OpenAPI and auth paths, `notFoundHandling:
-  "single-page-application"`) decides asset-vs-worker. GUI and API are same-origin
-  ⇒ no CORS, including for the proxy path.
+- `apps/web/cloudflare.config.ts` routes API, OpenAPI and authentication requests to the Worker first. The Firebase helper at `/__/auth/iframe` receives `X-Robots-Tag: noindex`.
+- Vite generates the editor and three documentation pages with individual metadata and a matching sitemap. Unknown paths return 404. The UI and API share an origin.
 - The Worker is **stateless and parse-free**: it serves JSON, validates plans
   (declared counts only), and **streams** heavy requests to Cloud Run.
 

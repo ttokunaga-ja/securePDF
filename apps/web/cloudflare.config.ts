@@ -9,7 +9,6 @@ export default defineConfig({
       enabled: true,
     },
     assets: {
-      notFoundHandling: 'single-page-application',
       runWorkerFirst: ['/api/*', '/openapi.json', '/__/auth', '/__/auth/*', '/__/firebase/*'],
     },
     domains: ['securepdf.takumi-tokunaga.com'],

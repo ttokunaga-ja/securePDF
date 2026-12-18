@@ -258,18 +258,19 @@ async function proxyFirebaseAuthHelper(request: Request, env: Env): Promise<Resp
     return new Response(upstream.body, {
       status: upstream.status,
       statusText: upstream.statusText,
-      headers: firebaseAuthHelperHeaders(upstream.headers),
+      headers: firebaseAuthHelperHeaders(upstream.headers, incoming.pathname),
     })
   } catch {
     return json(errorBody('BACKEND_UNAVAILABLE', 'Firebase Auth helper is unreachable.'), 502)
   }
 }
 
-function firebaseAuthHelperHeaders(upstream: Headers): Headers {
+function firebaseAuthHelperHeaders(upstream: Headers, pathname: string): Headers {
   const headers = new Headers(upstream)
   headers.delete('content-security-policy')
   headers.delete('content-security-policy-report-only')
   headers.delete('x-frame-options')
+  if (pathname === '/__/auth/iframe') headers.set('X-Robots-Tag', 'noindex')
   return headers
 }
 
